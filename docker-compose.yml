@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    image: llm-intent-router
+    env_file:
+      - .env                         
+    volumes:
+      - ./route_log.jsonl:/app/route_log.jsonl  
+    stdin_open: true                  
+    tty: true                        
